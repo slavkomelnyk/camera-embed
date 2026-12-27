@@ -1,5 +1,6 @@
 import { App, Platform, PluginSettingTab, type SettingDefinitionItem } from "obsidian";
 import type CameraEmbedPlugin from "./main.js";
+import { renderLegacySettings } from "./settings-legacy.js";
 
 export type CompressionMode = "minimal" | "expert";
 export type CompressionPreset = "light" | "balanced" | "strong";
@@ -64,6 +65,27 @@ export class CameraEmbedSettingTab extends PluginSettingTab {
   constructor(app: App, plugin: CameraEmbedPlugin) {
     super(app, plugin);
     this.plugin = plugin;
+  }
+
+  /** Fallback for Obsidian older than 1.13.0, which never calls display() otherwise. */
+  display(): void {
+    this.renderLegacy();
+  }
+
+  private renderLegacy(): void {
+    const { containerEl } = this;
+    const { scrollTop } = containerEl;
+    containerEl.empty();
+    const settings = this.plugin.settings as unknown as Record<string, unknown>;
+    renderLegacySettings(containerEl, this.getSettingDefinitions(), {
+      get: (key) => settings[key],
+      set: async (key, value) => {
+        settings[key] = value;
+        await this.plugin.saveSettings();
+      },
+      redraw: () => this.renderLegacy(),
+    });
+    containerEl.scrollTop = scrollTop;
   }
 
   /** Obsidian 1.13+ renders from this. */

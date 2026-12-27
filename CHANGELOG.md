@@ -1,6 +1,9 @@
 # Changelog
 
 All notable changes to **this project** will be documented in this file.
+## Unreleased
+- Obsidian 1.7.2 or newer is now enough (previously 1.13.0). Settings work on older versions again.
+
 ## 2.3.2
 - Updated the `moment` dependency to the patched version 2.31.0.
 

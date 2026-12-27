@@ -1,27 +1,21 @@
-import tseslint from 'typescript-eslint';
 import obsidianmd from "eslint-plugin-obsidianmd";
 import globals from "globals";
-import { globalIgnores } from "eslint/config";
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import { defineConfig, globalIgnores } from "eslint/config";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-export default tseslint.config(
+export default defineConfig(
 	{
 		languageOptions: {
 			globals: {
 				...globals.browser,
 			},
 			parserOptions: {
-				tsconfigRootDir: __dirname,
+				tsconfigRootDir: import.meta.dirname,
 				extraFileExtensions: ['.json'],
         project: ['./tsconfig.json'],
 			},
 		},
 	},
-	...(obsidianmd.configs?.recommended as any ?? []),
+	...obsidianmd.configs.recommended,
 	globalIgnores([
 		"node_modules",
 		"dist",

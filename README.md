@@ -6,7 +6,7 @@ The **Obsidian Camera Embed** plugin lets you capture photos directly from Obsid
 
 It is designed primarily for **Android**. The gallery, right-click menu and drag and drop also work on desktop. iOS is not supported.
 
-**Requires Obsidian 1.13.0 or newer.**
+**Requires Obsidian 1.7.2 or newer.** Settings search needs Obsidian 1.13.0 or newer.
 
 ## Features
 
